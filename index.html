@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Stadium Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SS</div>
+          <div>
+            <p class="eyebrow">Smart Stadium</p>
+            <h1>Command Center</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <button class="nav-item active" data-view="command">
+            <span class="nav-icon">C</span>
+            Command
+          </button>
+          <button class="nav-item" data-view="ticketing">
+            <span class="nav-icon">T</span>
+            Ticketing
+          </button>
+          <button class="nav-item" data-view="tournament">
+            <span class="nav-icon">O</span>
+            Tournament Ops
+          </button>
+          <button class="nav-item" data-view="fan">
+            <span class="nav-icon">F</span>
+            Fan Assistant
+          </button>
+          <button class="nav-item" data-view="sustainability">
+            <span class="nav-icon">S</span>
+            Sustainability
+          </button>
+        </nav>
+
+        <div class="system-card">
+          <div class="status-row">
+            <span class="pulse-dot"></span>
+            <span>Live operations</span>
+          </div>
+          <p id="systemClock">Match day 18:45</p>
+          <small>24 camera feeds, 86 sensors, 12 gate scanners</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Final match - City Arena</p>
+            <h2 id="viewTitle">AI Operations Dashboard</h2>
+          </div>
+          <div class="topbar-actions" aria-label="Scenario controls">
+            <button class="icon-button" id="tickButton" title="Advance simulation">Step</button>
+            <select id="scenarioSelect" aria-label="Select match scenario">
+              <option value="normal">Normal flow</option>
+              <option value="gates">Gates opening</option>
+              <option value="halftime">Halftime surge</option>
+              <option value="weather">Rain delay</option>
+              <option value="security">Security incident</option>
+            </select>
+          </div>
+        </header>
+
+        <section class="alert-strip" id="criticalBanner" aria-live="polite">
+          <strong>Operational recommendation:</strong>
+          <span id="bannerText">North Gate queue rising. Open overflow lane N2 and guide fans through East Plaza.</span>
+        </section>
+
+        <section class="view active" id="command-view" aria-labelledby="viewTitle">
+          <div class="metrics-grid" id="metricsGrid">
+            <article class="metric">
+              <span>Attendance</span>
+              <strong id="attendanceMetric">48,260</strong>
+              <small id="attendanceTrend">+8 percent vs forecast</small>
+            </article>
+            <article class="metric">
+              <span>Avg gate wait</span>
+              <strong id="waitMetric">11 min</strong>
+              <small id="waitTrend">North Gate is highest</small>
+            </article>
+            <article class="metric">
+              <span>Security risk</span>
+              <strong id="riskMetric">Medium</strong>
+              <small id="riskTrend">3 active alerts</small>
+            </article>
+            <article class="metric">
+              <span>Revenue pulse</span>
+              <strong id="revenueMetric">$318k</strong>
+              <small id="revenueTrend">Food demand up 14 percent</small>
+            </article>
+          </div>
+
+          <div class="command-layout">
+            <section class="panel digital-twin-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Live digital twin</p>
+                  <h3>Stadium crowd and route map</h3>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Map mode">
+                  <button class="segment active" data-map-mode="crowd">Crowd</button>
+                  <button class="segment" data-map-mode="security">Security</button>
+                  <button class="segment" data-map-mode="routes">Routes</button>
+                </div>
+              </div>
+
+              <div class="stadium-board" id="stadiumBoard" aria-label="Interactive stadium map"></div>
+
+              <div class="recommendation-bar">
+                <div>
+                  <span class="label">Selected zone</span>
+                  <strong id="selectedZoneName">North Gate</strong>
+                </div>
+                <div>
+                  <span class="label">AI action</span>
+                  <strong id="selectedZoneAction">Open lane N2 and redirect to East Plaza</strong>
+                </div>
+                <button id="dispatchButton">Dispatch</button>
+              </div>
+            </section>
+
+            <aside class="panel event-feed">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Security monitoring</p>
+                  <h3>Live alerts</h3>
+                </div>
+                <span class="severity-pill" id="feedSeverity">Medium</span>
+              </div>
+              <div id="alertFeed" class="feed-list"></div>
+            </aside>
+          </div>
+
+          <div class="bottom-grid">
+            <section class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Predictive analytics</p>
+                  <h3>Demand forecast</h3>
+                </div>
+              </div>
+              <div class="forecast-list" id="forecastList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Resource optimizer</p>
+                  <h3>Staff and inventory</h3>
+                </div>
+              </div>
+              <div class="optimizer-list" id="optimizerList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="ticketing-view" aria-labelledby="viewTitle">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">AI ticketing</p>
+                  <h3>Seat recommendation</h3>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Fan priority
+                  <select id="seatPriority">
+                    <option value="view">Best pitch view</option>
+                    <option value="budget">Lower price</option>
+                    <option value="family">Family zone</option>
+                    <option value="accessible">Accessible access</option>
+                  </select>
+                </label>
+                <label>
+                  Group size
+                  <input id="groupSize" type="number" min="1" max="8" value="2" />
+                </label>
+                <label>
+                  Max budget
+                  <input id="seatBudget" type="range" min="40" max="260" value="140" />
+                  <span id="budgetReadout">$140</span>
+                </label>
+              </div>
+              <button id="recommendSeat">Recommend seats</button>
+              <div class="seat-map" id="seatMap" aria-label="Seat recommendation map"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Fraud detection</p>
+                  <h3>Ticket scanner</h3>
+                </div>
+              </div>
+              <div class="scanner">
+                <label>
+                  Ticket code
+                  <input id="ticketCode" type="text" value="CITY-FINAL-A12-8841" />
+                </label>
+                <button id="scanTicket">Scan ticket</button>
+                <div class="scan-result" id="scanResult">
+                  <strong>Ready to scan</strong>
+                  <span>Duplicate, invalid pattern, and resale-risk checks are simulated locally.</span>
+                </div>
+              </div>
+              <div class="mini-table" id="ticketQueue"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="tournament-view" aria-labelledby="viewTitle">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Scheduling assistant</p>
+                  <h3>Fixture optimizer</h3>
+                </div>
+                <button id="optimizeSchedule">Optimize</button>
+              </div>
+              <div class="schedule-list" id="scheduleList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Generated report</p>
+                  <h3>Operations summary</h3>
+                </div>
+              </div>
+              <div class="report-box" id="opsReport"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="fan-view" aria-labelledby="viewTitle">
+          <div class="fan-layout">
+            <section class="panel assistant-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Smart fan experience</p>
+                  <h3>Visitor assistant</h3>
+                </div>
+              </div>
+              <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" type="text" placeholder="Ask about gates, food, seats, restrooms, or match info" />
+                <button type="submit">Send</button>
+              </form>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p class="eyebrow">Personalized picks</p>
+                  <h3>Recommended now</h3>
+                </div>
+              </div>
+              <div class="recommendation-list" id="fanPicks"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="sustainability-view" aria-labelledby="viewTitle">
+          <div class="bottom-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Energy optimization</p>
+                  <h3>Lighting and HVAC</h3>
+                </div>
+                <button id="optimizeEnergy">Optimize energy</button>
+              </div>
+              <div class="energy-grid" id="energyGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Waste and carbon</p>
+                  <h3>Sustainability tracker</h3>
+                </div>
+              </div>
+              <div class="sustainability-list" id="sustainabilityList"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
